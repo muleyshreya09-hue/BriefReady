@@ -102,8 +102,32 @@ function App() {
         })
         if (!response.ok) throw new Error(`The analysis service returned ${response.status}.`)
         const data = await response.json()
-        setBrief(data.brief || data)
-        setMode('live')
+const result = data.analysis
+
+setBrief({
+  projectTitle: 'Project brief',
+  summary: result.project_summary,
+
+  confirmed: (result.confirmed_requirements || []).map(item => ({
+    title: item,
+    note: 'Explicitly stated in the client request.'
+  })),
+
+  unclear: (result.unclear_requirements || []).map(item => ({
+    title: item,
+    note: 'This requirement needs further clarification.'
+  })),
+
+  missing: (result.missing_information || []).map(item => ({
+    title: item,
+    question: item
+  })),
+
+  deliverables: result.deliverables || [],
+  questions: result.client_questions || []
+})
+
+setMode('live')
       } else {
         await new Promise(resolve => setTimeout(resolve, 850))
         setBrief(makeDemoBrief(request))
