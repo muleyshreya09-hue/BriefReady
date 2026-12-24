@@ -2,7 +2,7 @@
 ### Turn client messages into clear, actionable project briefs.
 
 BriefReady is an AI-powered project brief generator designed for freelancers, independent developers, and small teams. It transforms unstructured client requests into organized, professional project briefs, helping users understand project requirements before starting the actual work.
-- Live Website: https://brief-ready-owtflzznh-pixel-witch1.vercel.app/
+- Live Website: https://brief-ready-6womnscu3-pixel-witch1.vercel.app/
 - GitHub Repository: https://github.com/muleyshreya09-hue/BriefReady
 ## 💡 The Problem
 
